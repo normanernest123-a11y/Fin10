@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinAssist AI | Bookkeeping</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            color: #1e293b;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3a5f, #2e7d32);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+        
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #1e3a5f;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: white;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+        
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .switch-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.85rem;
+        }
+        
+        .switch-link span {
+            color: #2e7d32;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Dashboard */
+        .welcome-bar {
+            background: linear-gradient(135deg, #1e3a5f, #2e7d32);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-bar h3 {
+            margin-bottom: 4px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .receipt-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .receipt-merchant {
+            font-weight: 600;
+        }
+        
+        .receipt-amount {
+            font-weight: 700;
+            color: #2e7d32;
+        }
+        
+        .receipt-date {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+        
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 0.7rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+        
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOGIN SECTION -->
+        <div id="loginSection">
+            <div class="card">
+                <div class="logo">📊 FinAssist AI</div>
+                <div class="tagline">Simple bookkeeping for small businesses</div>
+                
+                <h2>Welcome Back</h2>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                
+                <button class="btn-primary" onclick="login()">Sign In</button>
+                
+                <div class="switch-link">
+                    Don't have an account? <span onclick="showSignup()">Sign Up</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SIGNUP SECTION -->
+        <div id="signupSection" class="hidden">
+            <div class="card">
+                <div class="logo">📊 FinAssist AI</div>
+                <div class="tagline">Create your free account</div>
+                
+                <h2>Get Started</h2>
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="Thabo Nkosi">
+                </div>
+                
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="signupBusiness" placeholder="Thabo's Plumbing">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="••••••••">
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirm" placeholder="••••••••">
+                </div>
+                
+                <button class="btn-primary" onclick="signup()">Create Free Account</button>
+                
+                <div class="switch-link">
+                    Already have an account? <span onclick="showLogin()">Sign In</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboardSection" class="hidden">
+            <div class="welcome-bar">
+                <h3 id="welcomeName">Welcome!</h3>
+                <p id="welcomeBusiness"></p>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <!-- Add Receipt Form -->
+            <div class="card">
+                <h2>➕ Add Receipt</h2>
+                
+                <div class="form-group">
+                    <label>Merchant / Store</label>
+                    <input type="text" id="merchant" placeholder="e.g., Woolworths, Takealot">
+                </div>
+                
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="Software">Software</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Meals">Meals</option>
+                            <option value="Fuel">Fuel</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>Amount (R)</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>VAT (R)</label>
+                        <input type="number" id="vat" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="addReceipt()">+ Add Receipt</button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Receipts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalAmount">R0</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+            </div>
+            
+            <!-- Receipt List -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2>📋 Receipts</h2>
+                    <button class="btn-secondary" onclick="clearAll()" style="width: auto; padding: 6px 12px; margin: 0;">Clear</button>
+                </div>
+                <div id="receiptsList">
+                    <div class="empty-state">No receipts yet. Add your first receipt above.</div>
+                </div>
+            </div>
+            
+            <!-- Export -->
+            <div class="card">
+                <button class="btn-secondary" onclick="exportToCSV()">📥 Download CSV for Accountant</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>⚠️ Bookkeeping only. Tax filing requires a registered practitioner.</p>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================================
+        // USER SYSTEM
+        // ============================================================
+        let currentUser = null;
+        let userReceipts = [];
+        
+        function showSignup() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('signupSection').classList.remove('hidden');
+        }
+        
+        function showLogin() {
+            document.getElementById('signupSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+        }
+        
+        function signup() {
+            const name = document.getElementById('signupName').value.trim();
+            const business = document.getElementById('signupBusiness').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+            
+            if (!name || !business || !email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 4) {
+                alert('Password must be at least 4 characters');
+                return;
+            }
+            
+            // Check if user already exists
+            const existing = localStorage.getItem('finassist_user_' + email);
+            if (existing) {
+                alert('Email already registered. Please sign in.');
+                return;
+            }
+            
+            // Create user
+            const user = {
+                name: name,
+                business: business,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('finassist_user_' + email, JSON.stringify(user));
+            
+            // Auto login
+            currentUser = user;
+            localStorage.setItem('finassist_current_user', email);
+            userReceipts = [];
+            loadUserReceipts();
+            
+            alert('Account created successfully!');
+            showDashboard();
+        }
+        
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('Please enter email and password');
+                return;
+            }
+            
+            const userData = localStorage.getItem('finassist_user_' + email);
+            if (!userData) {
+                alert('Email not found. Please sign up first.');
+                return;
+            }
+            
+            const user = JSON.parse(userData);
+            if (user.password !== password) {
+                alert('Incorrect password');
+                return;
+            }
+            
+            currentUser = user;
+            localStorage.setItem('finassist_current_user', email);
+            loadUserReceipts();
+            
+            showDashboard();
+        }
+        
+        function logout() {
+            currentUser = null;
+            userReceipts = [];
+            localStorage.removeItem('finassist_current_user');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            showLogin();
+        }
+        
+        function loadUserReceipts() {
+            if (!currentUser) return;
+            const saved = localStorage.getItem('finassist_receipts_' + currentUser.email);
+            if (saved) {
+                userReceipts = JSON.parse(saved);
+            } else {
+                userReceipts = [];
+            }
+            displayReceipts();
+            updateStats();
+        }
+        
+        function saveUserReceipts() {
+            if (currentUser) {
+                localStorage.setItem('finassist_receipts_' + currentUser.email, JSON.stringify(userReceipts));
+            }
+        }
+        
+        // ============================================================
+        // RECEIPT FUNCTIONS
+        // ============================================================
+        function addReceipt() {
+            const merchant = document.getElementById('merchant').value.trim();
+            const date = document.getElementById('date').value;
+            const category = document.getElementById('category').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const vat = parseFloat(document.getElementById('vat').value);
+            
+            if (!merchant) {
+                alert('Please enter merchant name');
+                return;
+            }
+            if (!date) {
+                alert('Please select date');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please enter valid amount');
+                return;
+            }
+            
+            const newReceipt = {
+                id: Date.now(),
+                merchant: merchant,
+                date: date,
+                category: category,
+                amount: amount,
+                vat: isNaN(vat) ? (amount * 15 / 115) : vat,
+                createdAt: new Date().toISOString()
+            };
+            
+            userReceipts.unshift(newReceipt);
+            saveUserReceipts();
+            displayReceipts();
+            updateStats();
+            
+            // Clear form
+            document.getElementById('merchant').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('vat').value = '';
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            
+            // Feedback
+            const btn = document.querySelector('#dashboardSection .btn-primary');
+            const originalText = btn.innerText;
+            btn.innerText = '✓ Added!';
+            setTimeout(() => { btn.innerText = originalText; }, 1000);
+        }
+        
+        function deleteReceipt(id) {
+            userReceipts = userReceipts.filter(r => r.id !== id);
+            saveUserReceipts();
+            displayReceipts();
+            updateStats();
+        }
+        
+        function clearAll() {
+            if (confirm('Delete ALL receipts? This cannot be undone.')) {
+                userReceipts = [];
+                saveUserReceipts();
+                displayReceipts();
+                updateStats();
+            }
+        }
+        
+        function displayReceipts() {
+            const container = document.getElementById('receiptsList');
+            if (!userReceipts.length) {
+                container.innerHTML = '<div class="empty-state">No receipts yet. Add your first receipt above.</div>';
+                return;
+            }
+            
+            container.innerHTML = userReceipts.map(r => `
+                <div class="receipt-item">
+                    <div class="receipt-row">
+                        <span class="receipt-merchant">${escapeHtml(r.merchant)}</span>
+                        <span class="receipt-amount">R${(r.amount || 0).toFixed(2)}</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-date">📅 ${r.date || 'No date'}</span>
+                        <span class="receipt-date">📂 ${r.category || 'Other'}</span>
+                    </div>
+                    <div class="receipt-row" style="justify-content: flex-end;">
+                        <span style="font-size: 0.7rem; color: #64748b;">VAT: R${(r.vat || 0).toFixed(2)}</span>
+                        <button class="delete-btn" onclick="deleteReceipt(${r.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateStats() {
+            document.getElementById('totalCount').innerText = userReceipts.length;
+            const total = userReceipts.reduce((sum, r) => sum + (r.amount || 0), 0);
+            document.getElementById('totalAmount').innerText = 'R' + total.toFixed(2);
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        function exportToCSV() {
+            if (userReceipts.length === 0) {
+                alert('No receipts to export');
+                return;
+            }
+            
+            const headers = ['Date', 'Merchant', 'Category', 'Amount (R)', 'VAT (R)'];
+            const rows = userReceipts.map(r => [
+                r.date,
+                `"${r.merchant.replace(/"/g, '""')}"`,
+                r.category,
+                r.amount.toFixed(2),
+                (r.vat || 0).toFixed(2)
+            ]);
+            
+            const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `finassist_receipts_${currentUser.business}_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('CSV downloaded! You can open in Excel.');
+        }
+        
+        function showDashboard() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('signupSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            
+            document.getElementById('welcomeName').innerHTML = `👋 Hello, ${currentUser.name}`;
+            document.getElementById('welcomeBusiness').innerHTML = currentUser.business;
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+        }
+        
+        // Check for existing session
+        function checkSession() {
+            const savedEmail = localStorage.getItem('finassist_current_user');
+            if (savedEmail) {
+                const userData = localStorage.getItem('finassist_user_' + savedEmail);
+                if (userData) {
+                    currentUser = JSON.parse(userData);
+                    loadUserReceipts();
+                    showDashboard();
+                    return;
+                }
+            }
+            showLogin();
+        }
+        
+        // Start the app
+        checkSession();
+    </script>
+</body>
+</html>
